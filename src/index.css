@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url("https://fonts.cdnfonts.com/css/clear-sans");
+:root {
+  --font-display: "UrbanGraffiti", system-ui, sans-serif;
+  --font-body: "CleanSans", system-ui, sans-serif;
+}
+
+/* Concrete/graffiti overlay helpers */
+.graffiti-accents {
+  background-image: radial-gradient(transparent 60%, rgba(0, 0, 0, 0.2) 61%),
+    url("/assets/bg-spray.png");
+  background-blend-mode: multiply;
+}
+
+/* Smooth scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Typography fallbacks if brand fonts are not yet added */
+@font-face {
+  font-family: "UrbanGraffiti";
+  src: local("Impact");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "CleanSans";
+  src: local("Inter");
+  font-weight: 400;
+  font-style: normal;
+}
+@keyframes bb-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 157, 60, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(200, 157, 60, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 157, 60, 0);
+  }
+}
+.bb-pulse {
+  animation: bb-pulse 2.2s infinite;
+}
